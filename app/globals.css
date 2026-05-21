@@ -6,6 +6,18 @@ html {
 
 body {
   direction: rtl;
+  background: #050508;
+  color: #ededef;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(-3deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

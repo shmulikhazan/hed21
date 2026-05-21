@@ -39,16 +39,16 @@ function StarIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 function Navbar() {
   return (
-    <nav className="fixed top-0 inset-x-0 z-50 bg-slate-900/95 backdrop-blur-sm border-b border-white/10">
+    <nav className="fixed top-0 inset-x-0 z-50 bg-black/60 backdrop-blur-lg border-b border-white/10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="text-xl font-black text-white tracking-tight">הד</span>
           <span className="hidden sm:block text-slate-400 text-sm font-medium">| טכנאי תקשורת ורשתות</span>
         </div>
         <div className="flex items-center gap-2">
-          <
+          <a
             href="tel:0524003832"
-            className="flex items-center gap-2 bg-orange-600 hover:bg-orange-500 text-white px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-150 cursor-pointer"
+            className="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-200 shadow-lg shadow-indigo-500/25 cursor-pointer"
             aria-label="חייג להד"
           >
             <PhoneIcon />
@@ -74,32 +74,57 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section className="bg-slate-900 min-h-screen pt-16 flex items-center relative overflow-hidden">
+    <section className="min-h-screen pt-16 flex items-center relative overflow-hidden">
+      {/* Background blobs */}
       <div
-        className="absolute inset-0 opacity-[0.04]"
-        style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "36px 36px" }}
+        className="absolute top-[-100px] right-[-100px] w-[600px] h-[600px] bg-[#7C3AED] rounded-full blur-[120px] opacity-10 pointer-events-none"
         aria-hidden="true"
       />
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-orange-600/8 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
-      <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute bottom-[-50px] left-[-50px] w-[400px] h-[400px] bg-[#2563EB] rounded-full blur-[100px] pointer-events-none"
+        style={{ opacity: 0.08 }}
+        aria-hidden="true"
+      />
+
+      {/* Floating 3D elements */}
+      <div
+        className="absolute top-1/4 left-[8%] w-12 h-12 rounded-xl border border-white/20 backdrop-blur-sm bg-white/5 rotate-12 pointer-events-none"
+        style={{ animation: "float 5s ease-in-out infinite" }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-1/3 left-[22%] w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 opacity-80 shadow-lg pointer-events-none"
+        style={{ animation: "float-slow 7s ease-in-out infinite" }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-[62%] left-[12%] w-10 h-10 rounded-full border-2 border-indigo-400/40 bg-transparent pointer-events-none"
+        style={{ animation: "float 6s ease-in-out infinite", animationDelay: "1s" }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-[18%] left-[38%] w-6 h-6 rounded-md bg-gradient-to-br from-violet-500/30 to-indigo-500/30 border border-white/10 rotate-45 pointer-events-none"
+        style={{ animation: "float-slow 8s ease-in-out infinite", animationDelay: "2s" }}
+        aria-hidden="true"
+      />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 w-full">
         <div className="grid lg:grid-cols-[1fr_360px] gap-12 lg:gap-16 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 bg-orange-600/15 border border-orange-600/30 rounded-full px-4 py-1.5 mb-8">
-              <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse flex-shrink-0" aria-hidden="true" />
-              <span className="text-orange-400 text-sm font-medium">15 שנה ניסיון · 10 מהן בסלקום · 1,000+ עבודות</span>
+            <div className="inline-flex items-center gap-2 bg-indigo-500/15 border border-indigo-400/30 rounded-full px-4 py-1.5 mb-8">
+              <span className="w-2 h-2 bg-indigo-400 rounded-full animate-pulse flex-shrink-0" aria-hidden="true" />
+              <span className="text-indigo-300 text-sm font-medium">15 שנה ניסיון · 10 מהן בסלקום · 1,000+ עבודות</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1] mb-6">
               הטכנאי של הספקית אמר{" "}
-              <span className="text-orange-500">&quot;הכל תקין&quot;</span>
+              <span className="text-indigo-400">&quot;הכל תקין&quot;</span>
               {" "}ויצא.
               <br className="hidden sm:block" />
               <span className="text-slate-300"> האינטרנט עדיין לא עובד.</span>
             </h1>
 
-            <p className="text-slate-300 text-lg sm:text-xl leading-relaxed mb-8 max-w-xl">
+            <p className="text-slate-400 text-lg sm:text-xl leading-relaxed mb-8 max-w-xl">
               אני הד, טכנאי תקשורת ורשתות עם 15 שנות ניסיון, מתוכן 10 בסלקום.
               אני מגיע אליך{" "}
               <strong className="text-white font-bold">מהיום להיום</strong>,
@@ -109,36 +134,38 @@ function Hero() {
             <div className="flex flex-wrap gap-3 mb-8">
               <a
                 href="tel:0524003832"
-                className="inline-flex items-center gap-2.5 bg-orange-600 hover:bg-orange-500 text-white px-7 py-3.5 rounded-xl font-bold text-lg transition-all duration-150 hover:scale-[1.03] active:scale-[0.98] shadow-lg shadow-orange-600/25 cursor-pointer"
+                className="inline-flex items-center gap-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white px-7 py-3.5 rounded-xl font-bold text-lg transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+                style={{ boxShadow: "0 0 24px rgba(99, 102, 241, 0.35)" }}
               >
                 <PhoneIcon className="w-5 h-5" />
                 לקביעת ביקור להיום
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 border-2 border-white/25 hover:border-white/50 text-white px-7 py-3.5 rounded-xl font-semibold text-lg transition-all duration-150 hover:bg-white/5 cursor-pointer"
+                className="inline-flex items-center gap-2 border border-white/20 hover:border-white/40 text-white px-7 py-3.5 rounded-xl font-semibold text-lg transition-all duration-150 hover:bg-white/5 cursor-pointer"
               >
                 שלח הודעה
               </a>
             </div>
 
             <div className="flex items-center gap-2 text-slate-400">
-              <svg className="w-4 h-4 text-orange-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="w-4 h-4 text-indigo-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
               </svg>
               <span className="text-sm">זמינות גבוהה — השרון, דרום מרכז וצפון</span>
             </div>
           </div>
 
-          {/* Photo placeholder — replace with: <Image src="/had-photo.jpg" alt="הד בשטח" fill className="object-cover" /> */}
+          {/* Photo */}
           <div className="hidden lg:block">
-            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900 border border-slate-600/50 shadow-2xl flex flex-col items-center justify-center gap-4">
-              <svg className="w-20 h-20 text-slate-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-white/5 backdrop-blur-sm flex flex-col items-center justify-center gap-4">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none z-10" />
+              <svg className="w-20 h-20 text-slate-600 relative z-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
               </svg>
-              <p className="text-slate-500 text-sm text-center px-8 leading-relaxed">
+              <p className="text-slate-600 text-sm text-center px-8 leading-relaxed relative z-0">
                 הוסף תמונת הד בשטח:<br />
-                <code className="text-slate-600 text-xs">public/had-photo.jpg</code>
+                <code className="text-slate-700 text-xs">public/had-photo.jpg</code>
               </p>
             </div>
           </div>
@@ -152,37 +179,37 @@ function Hero() {
 
 function Problem() {
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="py-20 lg:py-28 border-t border-white/5">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mb-3 leading-tight">
+        <h2 className="text-3xl sm:text-4xl font-black text-white mb-3 leading-tight">
           יש לך אינטרנט בבית. אבל הוא לא באמת עובד.
         </h2>
-        <div className="w-14 h-1.5 bg-orange-600 mb-8 rounded-full" aria-hidden="true" />
+        <div className="w-14 h-1.5 bg-indigo-500 mb-8 rounded-full" aria-hidden="true" />
 
-        <div className="text-slate-600 text-lg leading-relaxed space-y-5">
+        <div className="text-slate-300 text-lg leading-relaxed space-y-5">
           <p>
             אתה יודע את התחושה.{" "}
-            <strong className="text-slate-800">הילד יושב בחדר שלו ואין לו אינטרנט</strong>, אתה בפינת העבודה והרשת נופלת בדיוק כשאתה בזום חשוב, הסלון קולט מצוין אבל המטבח כמו מדבר שממה.
+            <strong className="text-white">הילד יושב בחדר שלו ואין לו אינטרנט</strong>, אתה בפינת העבודה והרשת נופלת בדיוק כשאתה בזום חשוב, הסלון קולט מצוין אבל המטבח כמו מדבר שממה.
           </p>
           <p>
             ניסית לאפס את הנתב. ניסית להזיז אותו. ניסית להתקשר למוקד. שלחו לך טכנאי שבדק את הקו,{" "}
-            <strong className="text-slate-800">אמר שהכל תקין מצדם</strong> ויצא.
+            <strong className="text-white">אמר שהכל תקין מצדם</strong> ויצא.
           </p>
           <p>ועדיין, שום דבר לא השתנה.</p>
         </div>
 
-        <div className="mt-8 p-6 bg-orange-50 border-s-4 border-orange-600 rounded-2xl">
-          <p className="text-slate-800 font-semibold text-lg leading-relaxed">
+        <div className="mt-8 p-6 bg-white/5 backdrop-blur-sm border border-white/10 border-s-4 border-s-indigo-500 rounded-2xl">
+          <p className="text-slate-200 font-semibold text-lg leading-relaxed">
             הטכנאי מטעם חברת התקשורת אחראי על הקו{" "}
-            <em className="not-italic text-orange-700">עד הדירה שלך בלבד</em>. מה שקורה בתוך הבית — הרשת הפנימית, ארון התקשורת, נקודות הרשת, הנתב, הכבלים — זה לא בתחום שלו. ואף אחד לא ישלח אותו לטפל בזה.
+            <em className="not-italic text-indigo-300">עד הדירה שלך בלבד</em>. מה שקורה בתוך הבית — הרשת הפנימית, ארון התקשורת, נקודות הרשת, הנתב, הכבלים — זה לא בתחום שלו. ואף אחד לא ישלח אותו לטפל בזה.
           </p>
         </div>
 
-        <div className="mt-6 text-slate-600 text-lg leading-relaxed space-y-5">
+        <div className="mt-6 text-slate-300 text-lg leading-relaxed space-y-5">
           <p>
             ולכן, אנשים חיים שנים עם אינטרנט חצי-עובד. מתרגלים לניתוקים, לנקודות מתות, להפעיל מחדש את הנתב פעמיים בשבוע.
           </p>
-          <p className="text-slate-900 font-bold text-xl">
+          <p className="text-white font-bold text-xl">
             לא בגלל שאין מה לעשות. אלא בגלל שאף אחד לא הסביר להם שיש פתרון.
           </p>
           <p>וברוב המקרים, הפתרון פשוט יותר ממה שחשבת.</p>
@@ -202,15 +229,20 @@ function Stats() {
   ];
 
   return (
-    <section className="bg-orange-600 py-14">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-3 gap-6 sm:gap-10">
-          {items.map((s, i) => (
-            <div key={i} className="text-center">
-              <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-1.5 tabular-nums">{s.value}</div>
-              <div className="text-orange-100 text-sm sm:text-base font-medium">{s.label}</div>
-            </div>
-          ))}
+    <section className="py-14 border-t border-white/5 relative">
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+        <div className="w-[800px] h-[300px] bg-indigo-600/10 rounded-full blur-3xl" />
+      </div>
+      <div className="relative max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 sm:p-12">
+          <div className="grid grid-cols-3 gap-6 sm:gap-10">
+            {items.map((s, i) => (
+              <div key={i} className="text-center">
+                <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-1.5 tabular-nums">{s.value}</div>
+                <div className="text-indigo-300 text-sm sm:text-base font-medium">{s.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -228,36 +260,36 @@ function Credibility() {
   ];
 
   return (
-    <section className="bg-slate-50 py-20 lg:py-28">
+    <section className="py-20 lg:py-28 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 leading-tight mb-2">
+            <h2 className="text-3xl sm:text-4xl font-black text-white leading-tight mb-2">
               15 שנה בתחום.
             </h2>
-            <h2 className="text-3xl sm:text-4xl font-black text-orange-600 leading-tight mb-4">
+            <h2 className="text-3xl sm:text-4xl font-black text-indigo-400 leading-tight mb-4">
               10 מהן מבפנים בסלקום.
             </h2>
-            <div className="w-14 h-1.5 bg-orange-600 mb-8 rounded-full" aria-hidden="true" />
-            <div className="text-slate-600 text-lg leading-relaxed space-y-4">
+            <div className="w-14 h-1.5 bg-indigo-500 mb-8 rounded-full" aria-hidden="true" />
+            <div className="text-slate-300 text-lg leading-relaxed space-y-4">
               <p>
                 עבדתי 10 שנים כטכנאי ואיש רשתות בסלקום. לא כנציג שירות לקוחות —{" "}
-                <strong className="text-slate-800">בשטח, בבתים ובמשרדים, עם הידיים</strong>, מטפל בתקלות מכל הסוגים.
+                <strong className="text-white">בשטח, בבתים ובמשרדים, עם הידיים</strong>, מטפל בתקלות מכל הסוגים.
               </p>
               <p>
                 ראיתי מבפנים איך חברות תקשורת עובדות. ידעתי בדיוק מה הן אחראיות לו, מה הן שולחות הלאה, ומה הן פשוט לא יגיעו לטפל בו לעולם.
               </p>
               <p>
                 היום, אני יודע לאבחן תקלה תוך דקות. ויודע להסביר לך בשפה פשוטה —{" "}
-                <strong className="text-slate-800">כדי שתדע בדיוק מה קורה בבית שלך.</strong>
+                <strong className="text-white">כדי שתדע בדיוק מה קורה בבית שלך.</strong>
               </p>
             </div>
           </div>
 
-          <div className="bg-slate-900 rounded-2xl p-8 shadow-2xl">
+          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-orange-600/20 rounded-xl flex items-center justify-center flex-shrink-0">
-                <svg className="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2} aria-hidden="true">
+              <div className="w-12 h-12 bg-indigo-500/15 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg className="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                 </svg>
               </div>
@@ -266,8 +298,8 @@ function Credibility() {
             <ul className="space-y-4">
               {points.map((point, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <div className="flex-shrink-0 mt-0.5 w-5 h-5 rounded-full bg-orange-600 flex items-center justify-center">
-                    <CheckIcon className="w-3 h-3 text-white" />
+                  <div className="flex-shrink-0 mt-0.5 w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center">
+                    <CheckIcon className="w-3 h-3 text-indigo-400" />
                   </div>
                   <span className="text-slate-300">{point}</span>
                 </li>
@@ -302,20 +334,23 @@ function Mechanism() {
   ];
 
   return (
-    <section className="bg-slate-800 py-20 lg:py-28">
+    <section className="py-20 lg:py-28 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl font-black text-white mb-3 leading-tight">
             אני לא מגיע,{" "}
-            <span className="text-orange-500">&quot;עושה משהו&quot;</span> ויוצא.
+            <span className="text-indigo-400">&quot;עושה משהו&quot;</span> ויוצא.
           </h2>
           <p className="text-slate-300 text-xl font-semibold">אני פותר.</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {steps.map((step, i) => (
-            <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-7 hover:bg-white/8 hover:border-white/15 transition-colors duration-200">
-              <div className="text-5xl font-black text-orange-600/30 mb-4 font-mono tabular-nums leading-none">{step.num}</div>
+            <div
+              key={i}
+              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-7 hover:bg-white/[0.08] hover:border-indigo-500/30 transition-colors duration-200"
+            >
+              <div className="text-5xl font-black text-indigo-500/20 mb-4 font-mono tabular-nums leading-none">{step.num}</div>
               <h3 className="text-white text-xl font-bold mb-3">{step.title}</h3>
               <p className="text-slate-400 leading-relaxed">{step.desc}</p>
             </div>
@@ -342,36 +377,36 @@ function Availability() {
   ];
 
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="py-20 lg:py-28 border-t border-white/5">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mb-3 leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-white mb-3 leading-tight">
             לא{" "}
-            <span className="text-slate-400 line-through decoration-2">
+            <span className="text-slate-500 line-through decoration-2">
               &quot;נחזור אליך בתוך 3–5 ימי עסקים.&quot;
             </span>
           </h2>
-          <p className="text-2xl font-black text-orange-600">מהיום להיום.</p>
+          <p className="text-2xl font-black text-indigo-400">מהיום להיום.</p>
         </div>
 
-        <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-lg">
-          <div className="grid grid-cols-3 bg-slate-900 text-sm font-semibold">
+        <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-sm">
+          <div className="grid grid-cols-3 bg-white/[0.08] text-sm font-semibold">
             <div className="p-4" />
             <div className="p-4 text-center text-slate-400 text-xs uppercase tracking-widest">שאר הטכנאים</div>
-            <div className="p-4 text-center text-white text-xs uppercase tracking-widest bg-orange-600">הד</div>
+            <div className="p-4 text-center text-white text-xs uppercase tracking-widest bg-indigo-600/20 border-s border-indigo-500/30">הד</div>
           </div>
           {rows.map((row, i) => (
-            <div key={i} className={`grid grid-cols-3 text-sm border-t border-slate-100 ${i % 2 === 0 ? "bg-white" : "bg-slate-50"}`}>
-              <div className="p-4 font-semibold text-slate-800">{row.label}</div>
+            <div key={i} className="grid grid-cols-3 text-sm border-t border-white/5">
+              <div className="p-4 font-semibold text-slate-200">{row.label}</div>
               <div className="p-4 text-center text-slate-500">{row.before}</div>
-              <div className="p-4 text-center font-bold text-slate-900 bg-orange-50 border-s border-orange-200">{row.after}</div>
+              <div className="p-4 text-center font-bold text-white bg-indigo-600/10 border-s border-indigo-500/20">{row.after}</div>
             </div>
           ))}
         </div>
 
-        <p className="mt-8 text-slate-600 text-lg leading-relaxed text-center">
+        <p className="mt-8 text-slate-400 text-lg leading-relaxed text-center">
           אני עובד לבד, ולכן אני מתאם ישירות מולך. אין מרכז שליחויות, אין מוקד שמעביר הודעות.{" "}
-          <strong className="text-slate-800">אתה מתקשר אליי, אנחנו מסכמים ואני מגיע.</strong>
+          <strong className="text-white">אתה מתקשר אליי, אנחנו מסכמים ואני מגיע.</strong>
         </p>
       </div>
     </section>
@@ -415,20 +450,23 @@ function Services() {
   ];
 
   return (
-    <section id="services" className="bg-orange-50 py-20 lg:py-28">
+    <section id="services" className="py-20 lg:py-28 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mb-3">מה אני עושה</h2>
-          <div className="w-14 h-1.5 bg-orange-600 mx-auto rounded-full" aria-hidden="true" />
+          <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">מה אני עושה</h2>
+          <div className="w-14 h-1.5 bg-indigo-500 mx-auto rounded-full" aria-hidden="true" />
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((s, i) => (
-            <div key={i} className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow duration-200 border border-orange-100">
-              <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-4 text-orange-600">
+            <div
+              key={i}
+              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:border-white/20 hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-200"
+            >
+              <div className="w-12 h-12 bg-indigo-500/15 rounded-xl flex items-center justify-center mb-4 text-indigo-400">
                 {s.icon}
               </div>
-              <h3 className="text-slate-900 text-lg font-bold mb-2">{s.title}</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">{s.desc}</p>
+              <h3 className="text-white text-lg font-bold mb-2">{s.title}</h3>
+              <p className="text-slate-400 text-sm leading-relaxed">{s.desc}</p>
             </div>
           ))}
         </div>
@@ -469,23 +507,23 @@ function WhoIsItFor() {
   ];
 
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="py-20 lg:py-28 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mb-3">מתי כדאי להתקשר אליי</h2>
-          <div className="w-14 h-1.5 bg-orange-600 mx-auto rounded-full" aria-hidden="true" />
+          <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">מתי כדאי להתקשר אליי</h2>
+          <div className="w-14 h-1.5 bg-indigo-500 mx-auto rounded-full" aria-hidden="true" />
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {personas.map((p, i) => (
             <div
               key={i}
-              className={`rounded-2xl p-6 border border-slate-100 hover:border-orange-200 hover:bg-orange-50/50 transition-colors duration-200 ${i === 4 ? "sm:col-span-2 lg:col-span-1 lg:col-start-2" : ""}`}
+              className={`bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:border-white/20 transition-colors duration-200 ${i === 4 ? "sm:col-span-2 lg:col-span-1 lg:col-start-2" : ""}`}
             >
-              <div className="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center mb-4 text-slate-600">
+              <div className="w-12 h-12 bg-white/[0.08] rounded-xl flex items-center justify-center mb-4 text-slate-300">
                 {p.icon}
               </div>
-              <h3 className="text-slate-900 text-lg font-bold mb-2">{p.title}</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">{p.desc}</p>
+              <h3 className="text-white text-lg font-bold mb-2">{p.title}</h3>
+              <p className="text-slate-400 text-sm leading-relaxed">{p.desc}</p>
             </div>
           ))}
         </div>
@@ -525,13 +563,13 @@ const faqItems = [
 
 function FAQSection() {
   return (
-    <section id="faq" className="bg-slate-50 py-20 lg:py-28">
+    <section id="faq" className="py-20 lg:py-28 border-t border-white/5">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mb-3">
+          <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">
             כמה דברים שסביר שעולים לך בראש
           </h2>
-          <div className="w-14 h-1.5 bg-orange-600 mx-auto rounded-full" aria-hidden="true" />
+          <div className="w-14 h-1.5 bg-indigo-500 mx-auto rounded-full" aria-hidden="true" />
         </div>
         <FAQ items={faqItems} />
       </div>
@@ -561,18 +599,18 @@ function Testimonials() {
   ];
 
   return (
-    <section className="bg-slate-800 py-20 lg:py-28">
+    <section className="py-20 lg:py-28 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">מה אומרים הלקוחות</h2>
-          <div className="w-14 h-1.5 bg-orange-600 mx-auto rounded-full" aria-hidden="true" />
+          <div className="w-14 h-1.5 bg-indigo-500 mx-auto rounded-full" aria-hidden="true" />
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {items.map((t, i) => (
-            <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-7 flex flex-col gap-4">
+            <div key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-7 flex flex-col gap-4">
               <div className="flex gap-0.5" aria-label="דירוג 5 מתוך 5 כוכבים">
                 {Array.from({ length: 5 }).map((_, j) => (
-                  <StarIcon key={j} className="w-4 h-4 text-orange-500" />
+                  <StarIcon key={j} className="w-4 h-4 text-indigo-400" />
                 ))}
               </div>
               <blockquote className="text-slate-300 leading-relaxed text-base flex-1">
@@ -580,12 +618,12 @@ function Testimonials() {
               </blockquote>
               <footer className="text-white font-semibold text-sm">
                 {t.name}{" "}
-                <span className="text-slate-400 font-normal">· {t.city}</span>
+                <span className="text-slate-500 font-normal">· {t.city}</span>
               </footer>
             </div>
           ))}
         </div>
-        <p className="text-center text-slate-600 text-xs mt-8">
+        <p className="text-center text-slate-700 text-xs mt-8">
           * יש להחליף בביקורות אמיתיות מהלקוחות שלך
         </p>
       </div>
@@ -603,13 +641,16 @@ function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="bg-slate-900 py-20 lg:py-28">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+    <section id="contact" className="py-20 lg:py-28 border-t border-white/5 relative">
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+        <div className="w-[700px] h-[400px] bg-violet-600/8 rounded-full blur-3xl" />
+      </div>
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div>
             <h2 className="text-3xl sm:text-4xl font-black text-white mb-4 leading-tight">
               יש לך תקלה? בוא נסגור את זה{" "}
-              <span className="text-orange-500">היום.</span>
+              <span className="text-indigo-400">היום.</span>
             </h2>
             <p className="text-slate-300 text-lg leading-relaxed mb-8">
               אני אגיע, אאבחן ואסביר לך בדיוק מה קורה. בלי לחכות שבוע, בלי לשמוע &quot;הכל תקין מצדנו&quot; ובלי הפתעות.
@@ -618,18 +659,18 @@ function ContactSection() {
             <ul className="space-y-4 mb-8">
               {trustPoints.map((item, i) => (
                 <li key={i} className="flex items-center gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-orange-600 flex items-center justify-center">
-                    <CheckIcon className="w-3.5 h-3.5 text-white" />
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-500/20 flex items-center justify-center">
+                    <CheckIcon className="w-3.5 h-3.5 text-indigo-400" />
                   </div>
                   <span className="text-slate-300">{item}</span>
                 </li>
               ))}
             </ul>
 
-            {/* TODO: Replace with real phone number */}
             <a
               href="tel:0524003832"
-              className="inline-flex items-center gap-3 bg-orange-600 hover:bg-orange-500 text-white px-7 py-4 rounded-xl font-bold text-xl transition-all duration-150 hover:scale-[1.03] active:scale-[0.98] shadow-xl shadow-orange-600/25 cursor-pointer"
+              className="inline-flex items-center gap-3 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white px-7 py-4 rounded-xl font-bold text-xl transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+              style={{ boxShadow: "0 0 24px rgba(99, 102, 241, 0.35)" }}
             >
               <PhoneIcon className="w-6 h-6" />
               052-4003832
@@ -648,7 +689,7 @@ function ContactSection() {
             </div>
           </div>
 
-          <div className="bg-white/5 border border-white/10 rounded-2xl p-7">
+          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-7">
             <h3 className="text-white text-xl font-bold mb-6">שלח הודעה ואחזור אליך בהקדם</h3>
             <ContactForm />
           </div>
@@ -664,7 +705,7 @@ function Footer() {
   return (
     <footer className="bg-black py-8 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-        <p className="text-slate-500 text-sm">הד | טכנאי תקשורת ורשתות | השרון, דרום מרכז וצפון</p>
+        <p className="text-slate-600 text-sm">הד | טכנאי תקשורת ורשתות | השרון, דרום מרכז וצפון</p>
         <p className="text-slate-700 text-xs mt-1">
           &copy; {new Date().getFullYear()} כל הזכויות שמורות
         </p>

@@ -17,8 +17,8 @@ export default function FAQ({ items }: { items: FAQItem[] }) {
           key={i}
           className={`border rounded-2xl overflow-hidden transition-colors duration-150 ${
             open === i
-              ? "border-orange-300 bg-orange-50"
-              : "border-slate-200 bg-white hover:border-slate-300"
+              ? "border-indigo-500/40 bg-white/[0.08]"
+              : "border-white/10 bg-white/5 hover:border-white/20"
           }`}
         >
           <button
@@ -27,12 +27,12 @@ export default function FAQ({ items }: { items: FAQItem[] }) {
             aria-expanded={open === i}
             aria-controls={`faq-${i}`}
           >
-            <span className={`font-semibold text-base leading-snug ${open === i ? "text-orange-700" : "text-slate-900"}`}>
+            <span className={`font-semibold text-base leading-snug ${open === i ? "text-indigo-300" : "text-white"}`}>
               {item.question}
             </span>
             <span
               className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 ${
-                open === i ? "bg-orange-600 text-white rotate-45" : "bg-slate-100 text-slate-400"
+                open === i ? "bg-indigo-500 text-white rotate-45" : "bg-white/10 text-slate-400"
               }`}
               aria-hidden="true"
             >
@@ -49,7 +49,7 @@ export default function FAQ({ items }: { items: FAQItem[] }) {
               open === i ? "max-h-96" : "max-h-0"
             }`}
           >
-            <div className="px-5 pb-5 text-slate-600 leading-relaxed text-base border-t border-slate-100 pt-4">
+            <div className="px-5 pb-5 text-slate-400 leading-relaxed text-base border-t border-white/10 pt-4">
               {item.answer}
             </div>
           </div>

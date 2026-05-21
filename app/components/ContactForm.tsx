@@ -49,7 +49,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div>
         <label htmlFor="contact-name" className="block text-slate-300 text-sm font-medium mb-1.5">
-          שם <span className="text-orange-500" aria-hidden="true">*</span>
+          שם <span className="text-indigo-400" aria-hidden="true">*</span>
         </label>
         <input
           id="contact-name"
@@ -57,10 +57,10 @@ export default function ContactForm() {
           autoComplete="name"
           value={values.name}
           onChange={(e) => setValues({ ...values, name: e.target.value })}
-          className={`w-full bg-white/10 border rounded-xl px-4 py-3 text-white placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 transition-colors duration-150 ${
+          className={`w-full bg-white/[0.08] border rounded-xl px-4 py-3 text-white placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 transition-colors duration-150 ${
             errors.name
               ? "border-red-500 focus:ring-red-500/40"
-              : "border-white/20 focus:ring-orange-600/40 focus:border-orange-600/40"
+              : "border-white/10 focus:ring-indigo-500/40 focus:border-indigo-500/50"
           }`}
           placeholder="השם שלך"
           aria-describedby={errors.name ? "contact-name-error" : undefined}
@@ -76,7 +76,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="contact-phone" className="block text-slate-300 text-sm font-medium mb-1.5">
-          טלפון <span className="text-orange-500" aria-hidden="true">*</span>
+          טלפון <span className="text-indigo-400" aria-hidden="true">*</span>
         </label>
         <input
           id="contact-phone"
@@ -85,10 +85,10 @@ export default function ContactForm() {
           autoComplete="tel"
           value={values.phone}
           onChange={(e) => setValues({ ...values, phone: e.target.value })}
-          className={`w-full bg-white/10 border rounded-xl px-4 py-3 text-white placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 transition-colors duration-150 ${
+          className={`w-full bg-white/[0.08] border rounded-xl px-4 py-3 text-white placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 transition-colors duration-150 ${
             errors.phone
               ? "border-red-500 focus:ring-red-500/40"
-              : "border-white/20 focus:ring-orange-600/40 focus:border-orange-600/40"
+              : "border-white/10 focus:ring-indigo-500/40 focus:border-indigo-500/50"
           }`}
           placeholder="052-4003832"
           aria-describedby={errors.phone ? "contact-phone-error" : undefined}
@@ -111,7 +111,7 @@ export default function ContactForm() {
           rows={4}
           value={values.message}
           onChange={(e) => setValues({ ...values, message: e.target.value })}
-          className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-orange-600/40 focus:border-orange-600/40 transition-colors duration-150 resize-none"
+          className="w-full bg-white/[0.08] border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/50 transition-colors duration-150 resize-none"
           placeholder="תאר בקצרה את הבעיה שאתה מתמודד איתה..."
         />
       </div>
@@ -119,7 +119,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="w-full bg-orange-600 hover:bg-orange-500 disabled:opacity-60 disabled:cursor-not-allowed text-white py-3.5 rounded-xl font-bold text-base transition-all duration-200 hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
+        className="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-60 disabled:cursor-not-allowed text-white py-3.5 rounded-xl font-bold text-base transition-all duration-200 hover:scale-[1.02] active:scale-[0.99] shadow-lg shadow-indigo-500/25 cursor-pointer"
         aria-busy={state === "sending"}
       >
         {state === "sending" ? (
